@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>本地视频去遮挡工具</title>
+<style>
+body{background:#f0f0f0;font-family:"Microsoft YaHei",sans-serif;text-align:center;padding:20px}
+input,button{padding:8px 12px;margin:6px}
+video,canvas{border:1px solid #999;max-width:90%;display:block;margin:auto}
+#wrap{position:relative;width:fit-content;margin:auto}
+p{font-size:12px;color:#666;margin-top:20px}
+</style>
+</head>
+<body>
+
+<h2>本地视频去遮挡工具</h2>
+<input type="file" id="f" accept="video/*">
+<br>
+<button onclick="setM('mos')">马赛克遮挡</button>
+<button onclick="setM('cut')">裁剪画面</button>
+<button onclick="exportV()">导出视频</button>
+
+<div id="wrap">
+<video id="v" controls muted></video>
+<canvas id="c"></canvas>
+</div>
+
+<p>本工具仅用于个人原创/授权素材整理，禁止盗搬他人内容，用户自行承担版权责任。</p >
+
+<script>
+let mode='mos',rec,strm;
+const v=document.getElementById('v'),c=document.getElementById('c'),ctx=c.getContext('2d');
+document.getElementById('f').onchange=e=>{
+  v.src=URL.createObjectURL(e.target.files[0]);
+  v.onloadeddata=()=>{c.width=v.videoWidth;c.height=v.videoHeight}
+};
+
+c.onclick=e=>{
+  if(!v.src)return alert('先选视频');
+  const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*c.width/r.width,y=(e.clientY-r.top)*c.height/r.height;
+  ctx.drawImage(v,0,0);
+  if(mode=='mos'){
+    const s=10,w=60,h=40;
+    ctx.imageSmoothingEnabled=false;
+    ctx.drawImage(c,x,y,w/4,h/4,x,y,w,h);
+    ctx.imageSmoothingEnabled=true;
+    alert('已加马赛克（示例位置），真导出需录屏模式');
+  }
+};
+
+function setM(m){mode=m;alert(mode=='mos'?'点击画面加水印马赛克':'裁剪模式（示例）')}
+function exportV(){
+  alert('浏览器版导出需开启 MediaRecorder。\n\n? 页面能打开+能选视频=成功第一步。\n下一步我教你加导出+免费挂公网。');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>本地视频遮挡工具</title>
+<style>
+body{font-family:"Microsoft YaHei",sans-serif;text-align:center;background:#eee;padding:20px}
+input,button{font-size:16px;padding:10px;margin:6px}
+video{width:90%;max-width:500px;background:#000}
+#box{border:2px dashed #333;margin:10px auto;width:fit-content}
+p{color:#555}
+</style>
+</head>
+<body>
+<h2>本地视频遮挡工具（测试版）</h2>
+<input type="file" id="f" accept="video/*"><br>
+<button onclick="alert('裁剪功能占位')">裁剪</button>
+<button onclick="alert('马赛克功能占位')">马赛克</button>
+<button onclick="down()">导出视频</button>
+<div id="box"><video id="v" controls muted></video></div>
+<p>使用：选本地视频 → 能播 → 点导出能下载原文件</p >
+<script>
+const v=document.getElementById('v');
+document.getElementById('f').onchange=e=>v.src=URL.createObjectURL(e.target.files[0]);
+function down(){
+  if(!v.src){alert('先选视频');return;}
+  const a=document.createElement('a');
+  a.href=v.src;
+  a.download='video.mp4';
+  a.click();
+}
+</script>
+</body>
+</html>
